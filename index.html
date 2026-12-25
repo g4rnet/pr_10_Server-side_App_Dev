@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Студенти — Журнал</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vue.js"></script>
+  <script src="vue-router.js"></script>
+  <script src="axios.min.js"></script>
+  <script src="journal-core.js"></script>
+  <script>
+    // API з ПР9. Відносний шлях: ПР10 лежить на тому ж сайті, що й ПР9
+    window.JOURNAL_API = '/pr9/index.php/';
+  </script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="wr" v-cloak>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <span class="brand">Журнал</span>
+        <nav class="menu">
+          <a v-for="item in menu" :key="item.path" href="#"
+             :class="{ active: $route.path === item.path }"
+             @click.prevent="page(item.path)">{{ item.title }}</a>
+        </nav>
+      </div>
+    </header>
+    <router-view :key="$route.path"></router-view>
+  </div>
+</body>
+</html>
